@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="az">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Food</title>
+    <title>Süfrəm Restoran</title>
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
@@ -13,93 +13,145 @@
     <header>
         <nav class="navbar">
             <div class="myfood">
-                <h1>My Food</h1>
+                <h1><a href="#">Süfrəm</a></h1>
             </div>
             <div class="navlinks">
                 <ul>
-                    <li><a href="#food">Food</a></li>
-                    <li><a href="#about">About</a></li>
+                    <li><a href="#food">Menyu</a></li>
+                    <li><a href="#about">Haqqımızda</a></li>
+                    <li><a href="#elaqe">Əlaqə</a></li>
                 </ul>
+            </div>
+            <div class="nav-sag">
+                <button class="ikon" id="sebetBtn" title="Səbət"><i class="fa fa-shopping-cart"></i><span class="say" id="sebetSay">0</span></button>
             </div>
         </nav>
     </header>
-    <div class="ikinci" id="first">
-        <div class="ilk4" id="food">
-            <div class="donuzdiv">
-                <img src="img/donuz.jpg" alt="Speckzwetschen" class="sekil" title="Speckzwetschen">
-                <h3>Speckzwetschen</h3>
-                <p>Sweet and tangy German plum dish, perfect as a dessert or snack.</p>
-                <h4>$4.50</h4>
+
+    <main class="ikinci" id="first">
+
+        <h2 class="menubasliq" id="food">Menyu</h2>
+
+        <section class="hero">
+            <div class="hero-yazi">
+                <h3>Süfrə açıqdır. Seçim sənindir.</h3>
+                <p>Təzə məhsullardan, doğma dadla hazırlanan yeməklər. Səhər yeməyindən desertə qədər istədiyini seç.</p>
+                <a href="#about" class="yasil">Daha ətraflı oxuyun</a>
             </div>
-            <div class="etdiv">
-                <img src="img/et.jpg" alt="Lamb Chops" class="sekil" title="Lamb Chops">
-                <h3>Lamb Chops</h3>
-                <p>Grilled lamb chops seasoned with herbs, served juicy and tender.</p>
-                <h4>$11.50</h4>
+            <div class="hero-sag">
+                <div>
+                    <b>BUYUR</b>
+                    <span>dadına bax</span>
+                </div>
             </div>
-            <div class="sezardiv">
-                <img src="img/sezar.jpg" alt="Caesar Salad" class="sekil" title="Caesar Salad">
-                <h3>Caesar Salad</h3>
-                <p>Traditional Caesar dressing and Parmesan in a light, tasty salad.</p>
-                <h4>$5.80</h4>
-            </div>
-            <div class="yumurtadiv">
-                <img src="img/yumurta.jpg" alt="Vegetable Rice Bowl" class="sekil" title="Vegetable Rice Bowl">
-                <h3>Vegetable Rice Bowl</h3>
-                <p>Rice bowl with zucchini, leek, soft-boiled egg, and fresh parsley.</p>
-                <h4>$6.90</h4>
-            </div>
-        </div>
-        <div class="ilk4">
-            <div class="donuzdiv">
-                <img src="img/pizza.jpg" alt="Chicken Pizza" class="sekil" title="Chicken Pizza">
-                <h3>Chicken Pizza</h3>
-                <p>Thin-crust pizza topped with grilled chicken, olives, and fresh arugula.</p>
-                <h4>$9.80</h4>
-            </div>
-            <div class="etdiv">
-                <img src="img/noodle.jpg" alt="Spicy Ramen" class="sekil" title="Spicy Ramen">
-                <h3>Spicy Ramen</h3>
-                <p>Hot and savory noodle soup with chili, spring onions, and vegetables.</p>
-                <h4>$6.20</h4>
-            </div>
-            <div class="sezardiv">
-                <img src="img/sushi.jpg" alt="Tuna & Mango Sushi Roll" class="sekil" title="Tuna & Mango Sushi Roll">
-                <h3>Tuna & Mango Sushi Roll</h3>
-                <p>Fresh sushi rolls with tuna, mango, avocado, and a touch of seaweed.</p>
-                <h4>$10.50</h4>
-            </div>
-            <div class="yumurtadiv" id="manti">
-                <img src="img/manti.jpg" alt="Turkish Manti" class="sekil" title="Turkish Manti">
-                <h3>Turkish Manti</h3>
-                <p>Traditional Turkish dumplings served with yogurt and spiced tomato sauce.</p>
-                <h4>$7.90</h4>
+        </section>
+
+        <div class="alet">
+            <button class="geri" id="geriBtn">&larr; Menyuya qayıt</button>
+            <div class="axtaris">
+                <input type="text" id="axtar" placeholder="Yemək axtar...">
+                <select id="sirala">
+                    <option value="">Sıralama: standart</option>
+                    <option value="ucuz">Əvvəlcə ucuz</option>
+                    <option value="bahali">Əvvəlcə bahalı</option>
+                    <option value="ad">Ada görə (A-Z)</option>
+                </select>
             </div>
         </div>
-        <br><br>
+
+        <!-- kateqoriya kartları və yeməklər script.js-dən gəlir -->
+        <div class="katgrid" id="katgrid"></div>
+        <div class="ilk4" id="menu"></div>
+        <p class="tapilmadi" id="tapilmadi">Yemək tapılmadı. Başqa kateqoriya və ya söz yoxla.</p>
+
         <hr>
-        <br>
-        <h2 class="aboutme" id="about">About Me, The Food Man</h2>
-        <br>
-        <img src="img/chef.jpg" alt="" class="shef">
-        <br><br>
-        <div class="iam">
-            <h2>I am Who I Am!</h2>
-            <h3><i>With Passion For Real, Good Food</i></h3>
-            <p>A soul driven by creativity and a deep love for good, honest food.
-                I’m not a chef, not a critic — just a boy with passion on her plate and stories in her spoon.
-                Cooking isn’t just a routine for me — it’s how I express, heal, and connect.
-                I find beauty in the simplest ingredients and magic in homemade meals.
-                I don’t just follow recipes, I follow my instincts — and sometimes my cravings!
-                This is my little universe, flavored with memories, spiced with emotion,
-                and always served with love. If you’re here, welcome — now let’s taste life together.</p>
-            <hr>
-            <h2 class="contact">Contact Us On</h2>
-            <p class="logo"><a href="#" class="fa fa-facebook"></a>
-                <a href="#" class="fa fa-instagram"></a>
-                <a href="#" class="fa fa-youtube"></a></p>
+
+        <section class="haqqimizda" id="about">
+            <div class="iam">
+                <h2 class="aboutme">Bizi tanıyın</h2>
+                <h3><i>Real və dadlı yemək eşqi ilə</i></h3>
+                <p>Süfrəm milli və dünya mətbəxini bir araya gətirən restorandır. Səhər yeməyindən desertə qədər hər şeyi təzə məhsullardan, evdəki istiliklə hazırlayırıq. Süfrəmiz sizin üçün həmişə açıqdır, buyurun, birlikdə dadaq.</p>
+            </div>
+            <img src="img/chef.jpg" alt="" class="shef">
+        </section>
+    </main>
+
+    <footer class="footer" id="elaqe">
+        <div class="footer-qutu">
+            <div>
+                <h3>Süfrəm</h3>
+                <p>Milli və dünya mətbəxi. Təzə məhsullar, doğma dad.</p>
+                <p class="logo"><a href="#" class="fa fa-facebook"></a>
+                    <a href="#" class="fa fa-instagram"></a>
+                    <a href="#" class="fa fa-youtube"></a></p>
+            </div>
+            <div>
+                <h3>Əlaqə</h3>
+                <p><i class="fa fa-map-marker"></i> Bakı şəh., Nizami küç. 25</p>
+                <p><i class="fa fa-phone"></i> <a href="tel:+994123456789">+994 12 345 67 89</a></p>
+                <p><i class="fa fa-envelope"></i> <a href="mailto:info@sufrem.az">info@sufrem.az</a></p>
+                <p><a href="https://www.google.com/maps/search/?api=1&query=Bakı+Nizami+küçəsi+25" target="_blank" rel="noopener">Xəritədə bax</a></p>
+            </div>
+            <div>
+                <h3>İş saatları</h3>
+                <p>Bazar ertəsi – Cümə: 09:00 – 23:00</p>
+                <p>Şənbə – Bazar: 10:00 – 00:00</p>
+                <p>Çatdırılma: hər gün 10:00 – 22:30</p>
+            </div>
         </div>
-    </div>
+        <p class="huquq">© <span id="il">2026</span> Süfrəm Restoran. Bütün hüquqlar qorunur.</p>
+    </footer>
+
+    <button id="yuxariBtn" class="yuxari" title="Yuxarı"><i class="fa fa-chevron-up"></i></button>
+    <div class="xeber" id="xeber"></div>
+
+    <!-- səbət paneli -->
+    <div class="perde" id="perde"></div>
+    <aside class="sebet" id="sebet">
+        <div class="sebetbas">
+            <h2>Səbətiniz</h2>
+            <button class="ikon" id="baglaBtn" title="Bağla"><i class="fa fa-times"></i></button>
+        </div>
+        <div class="sebetlist" id="sebetList"></div>
+        <div class="sebetalt" id="sebetAlt">
+            <div class="promo">
+                <input type="text" id="promoInput" placeholder="Promokod">
+                <button id="promoBtn">Tətbiq et</button>
+            </div>
+            <p class="promomesaj" id="promoMesaj"></p>
+            <div class="forma">
+                <input type="text" id="musteriAd" placeholder="Adınız">
+                <input type="tel" id="musteriTel" placeholder="Telefon (məs. 050 123 45 67)">
+                <input type="text" id="musteriUnvan" placeholder="Ünvan və ya masa nömrəsi">
+            </div>
+            <div class="setir"><span>Məbləğ</span><span id="aralik">0.00 ₼</span></div>
+            <div class="setir" id="endirimSetir"><span>Endirim</span><span id="endirim">-0.00 ₼</span></div>
+            <div class="setir cemi"><span>Cəmi</span><span id="cemi">0.00 ₼</span></div>
+            <div class="bolme">
+                <label class="bolme-yoxla"><input type="checkbox" id="bolAktiv"> Hesabı dostlarınla böl</label>
+                <div id="bolDetal">
+                    <div class="bol-setir">
+                        <span>Neçə nəfər bölüşürsünüz?</span>
+                        <div class="say2">
+                            <button id="bolAz">-</button>
+                            <span id="bolSay">2</span>
+                            <button id="bolArt">+</button>
+                        </div>
+                    </div>
+                    <div class="bol-rejim">
+                        <label><input type="radio" name="rejim" value="beraber" checked> Ümumi hesabı bərabər böl</label>
+                        <label><input type="radio" name="rejim" value="ayri"> Hər kəs öz yediyini ödəsin</label>
+                    </div>
+                    <p class="bolqeyd" id="bolQeyd"></p>
+                    <div id="bolNetice"></div>
+                </div>
+            </div>
+            <button class="sifaris" id="sifarisBtn">Sifariş ver</button>
+            <button class="temizle" id="temizleBtn">Səbəti təmizlə</button>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
